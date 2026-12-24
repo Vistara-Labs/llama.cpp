@@ -5692,7 +5692,7 @@ static const ggml::cpu::tensor_traits * ggml_repack_get_optimal_repack_type(cons
 #endif
     } else if (cur->type == GGML_TYPE_PTQ1_0 && cur->ne[2] == 1 && cur->ne[3] == 1) {
         // 2D only: forward_mul_mat_id uses nb01 and does not handle the repacked row size
-        if (ggml_cpu_has_avx512() && ggml_cpu_has_avx512_vnni()) {
+        if (ggml_cpu_has_avx2()) {
             if (cur->ne[0] % QK_PQ2_0 == 0 && cur->ne[1] % 4 == 0) {
                 return &ptq1_0_4x8_q8_0;
             }
